@@ -1,1 +1,27 @@
-<p>auth-state works!</p>
+<div class="auth-state">
+
+    <mat-icon class="state-icon">
+        {{ icon() }}
+    </mat-icon>
+
+    <h2>{{ title() }}</h2>
+
+    <p>{{ description() }}</p>
+
+    <div class="actions">
+
+        @if (primaryButtonText() && primaryButtonLink()) {
+        <a mat-flat-button color="primary" [routerLink]="primaryButtonLink()">
+            {{ primaryButtonText() }}
+        </a>
+        }
+
+        @if (secondaryButtonText() && secondaryButtonLink()) {
+        <a mat-button [routerLink]="secondaryButtonLink()">
+            {{ secondaryButtonText() }}
+        </a>
+        }
+
+    </div>
+
+</div>

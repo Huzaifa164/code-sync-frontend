@@ -1,8 +1,36 @@
 <app-auth-card>
+    @if (state() === loginState.AccountLocked) {
+    <app-auth-state icon="lock" title="AccountLocked" description="Too many failed attempts. Please try again later."
+        primaryButtonText="Back to Login" />
+    } @else {
     <app-auth-header title="Welcome Back" subtitle="Sign in to continue to CodeSync"></app-auth-header>
 
-    <form></form>
+    @if (state() === loginState.InvalidCredentials) {
+    <app-alert type="error">
+        Invalid email or password.
+    </app-alert>
+    }
 
-    <app-auth-footer footerText="Don't have an account?" navigateTo="/auth/register"
-        navigateText="Create Account"></app-auth-footer>
+    <form>
+        <button matButton="outlined" type="submit" class="w-full" [disabled]="state() === loginState.Loading">
+            @if (state() === loginState.Loading) {
+            Signing In...
+            } @else {
+            Sign In
+            }
+        </button>
+    </form>
+
+    <div class="auth-footer">
+        <a routerLink="/auth/forgot-password">
+            Forgot Password?
+        </a>
+
+        <span>•</span>
+
+        <a routerLink="/auth/register">
+            Create Account
+        </a>
+    </div>
+    }
 </app-auth-card>

@@ -1,4 +1,11 @@
+.auth-footer {
+    margin-top: 2rem;
+    text-align: center;
+    color: var(--text-muted);
+}
 
-
-
-
+.auth-footer a {
+    color: var(--primary);
+    text-decoration: none;
+    margin-left: 4px;
+}
