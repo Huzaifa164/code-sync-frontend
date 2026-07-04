@@ -1,0 +1,11 @@
+<div class="auth-footer">
+    @if (footerText()) {
+    <span>{{ footerText() }}</span>
+    }
+
+    @if (navigateText() && navigateTo()) {
+    <a [routerLink]="navigateTo()">
+        {{ navigateText() }}
+    </a>
+    }
+</div>

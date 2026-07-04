@@ -1,0 +1,86 @@
+:host {
+    display: block;
+    height: 100%;
+}
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: 1fr 480px;
+    height: 100vh;
+    background: var(--bg-primary);
+}
+
+.branding-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+
+    background:
+        radial-gradient(circle at top left,
+            rgba(139, 92, 246, 0.2),
+            transparent 40%),
+        var(--bg-primary);
+}
+
+.branding-content {
+    max-width: 500px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4rem;
+}
+
+.logo-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--primary);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.logo-text {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.branding-content h1 {
+    margin: 0;
+    font-size: 4rem;
+    line-height: 1.1;
+}
+
+.branding-content p {
+    margin-top: 1.5rem;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.auth-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--border-color);
+}
+
+@media (max-width: 1024px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .branding-section {
+        display: none;
+    }
+}
