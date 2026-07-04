@@ -1,0 +1,63 @@
+.app-shell {
+    display: grid;
+
+    grid-template-columns:
+        var(--sidebar-width) 1fr var(--right-panel-width);
+
+    grid-template-rows:
+        var(--header-height) 1fr;
+
+    grid-template-areas:
+        "sidebar header header"
+        "sidebar main right";
+
+    height: 100vh;
+}
+
+.sidebar {
+    grid-area: sidebar;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+}
+
+.header {
+    grid-area: header;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main {
+    grid-area: main;
+    overflow: hidden;
+}
+
+.right-panel {
+    grid-area: right;
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--border-color);
+}
+
+.interview-layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 16px;
+
+    height: calc(100vh - var(--header-height));
+    padding: 16px;
+}
+
+.editor-column {
+    display: grid;
+    grid-template-rows:
+        auto 1fr 240px;
+
+    gap: 16px;
+}
+
+.side-column {
+    display: grid;
+    grid-template-rows:
+        220px 180px 1fr;
+
+    gap: 16px;
+}

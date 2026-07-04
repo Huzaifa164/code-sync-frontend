@@ -1,0 +1,22 @@
+.monaco-wrapper {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.editor-toolbar {
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 16px;
+
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.monaco-editor {
+    height: 100%;
+}
