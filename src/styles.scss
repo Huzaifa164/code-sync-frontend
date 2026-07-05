@@ -13,6 +13,7 @@
 @use "./styles/scrollbar";
 @use "./styles/editor";
 @use "./styles/material-overrides";
+@use "./styles/components/auth-form";
 
 @theme {
     --color-primary-50: #f5f3ff;
@@ -88,7 +89,7 @@ body {
 *::before,
 *::after {
     box-sizing: border-box;
-}
+}•
 
 app-root {
     display: block;
