@@ -27,10 +27,6 @@ export const AUTH_ROUTES: Routes = [
                 loadComponent: () => import('./pages/reset-password/reset-password').then(c => c.ResetPassword)
             },
             {
-                path: 'reset-success',
-                loadComponent: () => import('./pages/reset-password-success/reset-password-success').then(c => c.ResetPasswordSuccess)
-            },
-            {
                 path: '',
                 pathMatch: 'full',
                 redirectTo: 'login'

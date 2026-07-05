@@ -1,8 +1,32 @@
 <app-auth-card>
-    <app-auth-header title="Check Your Email"
+    @if (state() === VerifyEmailState.Pending) {
+    <app-auth-state icon="mail" title="Check Your Inbox" description="We've sent a verification email."
+        primaryButtonText="Back to Login" primaryButtonLink="/auth/Login" />
+    }
+
+    @if (state() === VerifyEmailState.Verified) {
+    <app-auth-state icon="check_circle" title="Email Verified" description="Your account has been verified."
+        primaryButtonText="Continue" primaryButtonLink="/auth/login" />
+    }
+
+    @if (
+    state() === VerifyEmailState.Expired
+    ) {
+    <app-auth-state icon="schedule" title="Link Expired" description="Please request another verification email."
+        primaryButtonText="Resend Email" primaryButtonLink="/auth/verify-email" secondaryButtonText="Back to Login"
+        secondaryButtonLink="/auth/login" />
+    }
+
+    @if (
+    state() === VerifyEmailState.Invalid
+    ) {
+    <app-auth-state icon="error" title="Invalid Link" description="This verification link is invalid."
+        primaryButtonText="Back to Login" primaryButtonLink="/auth/login" />
+    }
+    <!-- <app-auth-header title="Check Your Email"
         subtitle="We've sent a verification link to your email address."></app-auth-header>
 
     <form></form>
 
-    <app-auth-footer navigateTo="/auth/login" navigateText="Back to Login"></app-auth-footer>
+    <app-auth-footer navigateTo="/auth/login" navigateText="Back to Login"></app-auth-footer> -->
 </app-auth-card>

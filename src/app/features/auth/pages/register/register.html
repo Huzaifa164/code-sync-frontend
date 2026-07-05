@@ -1,8 +1,25 @@
 <app-auth-card>
+    @if (!showForm()) {
+        <app-auth-state icon="check_circle" title="Account Created" description="Please verify your email to continue." primaryButtonText="Verify Email" primaryButtonLink="/auth/verify-email" />
+    } @else {
     <app-auth-header title="Create Account" subtitle="Create your CodeSync account"></app-auth-header>
+    @if (showEmailExists()) {
+        <app-alert type="error">
+            An account with this email already exists.
+        </app-alert>
+    }
 
-    <form></form>
+    <form>
+        <button matButton="filled" type="submit" class="w-full" [disabled]="isLoading()">
+            @if (isLoading()) {
+            <mat-spinner></mat-spinner>
+            } @else {
+            Register
+            }
+        </button>
+    </form>
 
     <app-auth-footer footerText="Already have an account?" navigateTo="/auth/login"
         navigateText="Sign In"></app-auth-footer>
+    }
 </app-auth-card>
